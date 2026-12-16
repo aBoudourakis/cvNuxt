@@ -1,0 +1,43 @@
+<template>
+  <div
+      class="
+       w-full
+       font-title
+       font-semibold
+       py-2
+       px-4
+"
+  >
+    <header
+        class="flex items-center justify-between"
+    >
+      <h1>Athinodoros - Curriculum Vitae</h1>
+      <div class="flex items-center gap-2">
+        <NuxtLink
+            to="/cv"
+            class="
+          font-sans
+          font-normal
+          text-sm
+"
+        >
+          CV
+        </NuxtLink>
+        <NuxtLink
+            to="/portfolio"
+            class="
+          font-sans
+          font-normal
+          text-sm
+"
+        >
+          Portfolio
+        </NuxtLink>
+        <UColorModeButton
+            variant="soft"
+            class="cursor-pointer"
+        />
+      </div>
+    </header>
+  </div>
+</template>

@@ -1,5 +1,6 @@
 {
-  "name": "mariaDbCV",
+  "name": "mariadb-cv",
+  "version": "0.0.2",
   "type": "module",
   "private": true,
   "scripts": {
@@ -7,11 +8,20 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "db:migrate": "node --env-file=.env scripts/migrate.ts migrate",
+    "db:seed":    "node --env-file=.env scripts/migrate.ts seed",
+    "db:reset":   "node --env-file=.env scripts/migrate.ts reset"
   },
   "dependencies": {
+    "@nuxt/ui": "^4.13.1",
+    "mariadb": "^3.5.5",
     "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5",
     "vue": "^3.5.46",
     "vue-router": "^5.5.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5"
   }
 }

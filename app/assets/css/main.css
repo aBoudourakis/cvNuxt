@@ -1,0 +1,290 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+    --font-title: "Cinzel", serif;
+    --font-sans: "Roboto", sans-serif;
+    --color-royal-blue: #2447d8;
+}
+
+/*:root {*/
+/*    --color-bg: white;*/
+/*    --color-text: #0a0a0a;*/
+/*}*/
+
+/*.dark {*/
+/*    --color-bg: #0a0a0a;*/
+/*    --color-text: white;*/
+/*}*/
+
+:root {
+    /*Color Palette*/
+    --royal-blue: #2447D8;
+    --royal-blue-deep: #172B7A;
+    --royal-blue-soft: #5575EA;
+    /* Lighter tint reserved for readable royal-blue text on dark surfaces (AA contrast).*/
+    --royal-blue-bright: #8DA6F5;
+
+    --gold: #D6AA45;
+    --gold-light: #E8C978;
+
+    --silver: #AEB5C2;
+    --silver-light: #D9DEE7;
+
+    --graphite: #171A21;
+    --slate: #1d2129;
+    /*Muted ink used for secondary/silver-family text that still needs AA contrast on light surfaces.*/
+    --stone: #55606E;
+
+    --off-white: #F7F8FA;
+    --navy-deep: #141a29;
+
+    /* Spacing scale — reuse everywhere instead of ad-hoc margin/padding values. */
+    --space-3xs: 4px;
+    --space-2xs: 8px;
+    --space-xs: 12px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 32px;
+    --space-xl: 48px;
+    --space-2xl: 64px;
+
+    /* Shared layout tokens */
+    /*--cv-content-width: 880px;*/
+    --cv-content-width: 1160px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+
+    /* Theme variables */
+    --ab-text-color: var(--graphite);
+    /*--ab-text-color-faint: var(--stone);*/
+    --ab-background-color: var(--off-white);
+    --ab-header-color: var(--royal-blue-deep);
+    /*--ab-hyperlink-color: var(--royal-blue);*/
+    --ab-divider-color: rgba(23, 26, 33, 0.14);
+    --ab-accent-color: var(--gold);
+    --ab-subtitle-color: var(--royal-blue-deep);
+
+    /* Scrollbar colors are explicit so Chromium does not select a dark native style in light mode. */
+    --scrollbar-track: #E7EAF0;
+    --scrollbar-thumb: #AEB7C8;
+    --scrollbar-thumb-hover: #8995AB;
+
+    /* Scoped variables */
+    --ab-title-color: var(--royal-blue-deep);
+
+    /* Ambient page background (behind the CV content, header and footer stay opaque above it) */
+    --background-primary: #E8EAF1;
+    --background-secondary: #DBE0E9;
+    --background-highlight: rgba(255, 255, 255, 0.85);
+    --border-color: rgba(23, 26, 33, 0.08);
+    --shadow-color: rgba(23, 43, 122, 0.14);
+
+    /* Portfolio Assistant ("Clip") — derived from the palette above rather than a
+    separate one, so the mascot/panel stay visually integrated in both themes. */
+    --assistant-metal: var(--silver);
+    /*--assistant-metal-strong: var(--stone);*/
+    --assistant-highlight: var(--silver-light);
+    --assistant-accent: var(--gold);
+    --assistant-accent-strong: var(--gold-light);
+    --assistant-surface: #FFFFFF;
+    --assistant-surface-alt: var(--off-white);
+    --assistant-border: rgba(23, 26, 33, 0.12);
+    --assistant-shadow: rgba(23, 43, 122, 0.16);
+
+    position: relative;
+    z-index: 1;
+}
+
+* {
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+*::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border: 3px solid var(--scrollbar-track);
+    border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+
+html, body {
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    width: 100dvw;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+html.dark {
+    color-scheme: dark;
+
+    /*Theme variables*/
+    --ab-text-color: var(--silver-light);
+    --ab-text-color-faint: var(--silver);
+    --ab-background-color: var(--navy-deep);
+    --ab-header-color: var(--silver-light);
+    /*--ab-hyperlink-color: var(--royal-blue-bright);*/
+    --ab-divider-color: rgba(217, 222, 231, 0.16);
+    --ab-accent-color: var(--gold-light);
+    /*--ab-subtitle-color: var(--royal-blue-bright);*/
+    --scrollbar-track: #20283A;
+    --scrollbar-thumb: #56627A;
+    --scrollbar-thumb-hover: #70809E;
+
+    /*Scoped variables*/
+    --ab-title-color: var(--silver-light);
+
+    /* Ambient page background: dark navy/slate edges, desaturated blue glow behind the CV */
+    --background-primary: #10141d;
+    --background-secondary: #070a10;
+    --background-highlight: #1c263b;
+    --border-color: rgba(217, 222, 231, 0.1);
+    --shadow-color: rgba(0, 0, 0, 0.55);
+
+    /* Portfolio Assistant ("Clip") — dark glass-like surface, brighter metal/gold. */
+    --assistant-metal: var(--silver-light);
+    --assistant-metal-strong: var(--silver);
+    --assistant-highlight: #EDF1F7;
+    --assistant-accent: var(--gold-light);
+    --assistant-accent-strong: var(--gold-light);
+    --assistant-surface: var(--navy-deep);
+    --assistant-surface-alt: #1B2233;
+    --assistant-border: rgba(217, 222, 231, 0.14);
+    --assistant-shadow: rgba(0, 0, 0, 0.5);
+}
+
+
+body {
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
+    /*color: var(--ab-text-color);*/
+
+    /* Atmospheric, secondary-to-content background — kept subtle in both themes. */
+    background: radial-gradient(
+            ellipse 80% 100% at 0% 15%,
+            rgb(65 105 225 / 20%),
+            transparent 70%
+    ),
+    radial-gradient(
+            ellipse 75% 100% at 100% 80%,
+            rgb(225 175 60 / 14%),
+            transparent 72%
+    ),
+    radial-gradient(
+            ellipse 70% 70% at 85% 0%,
+            rgb(145 160 195 / 20%),
+            transparent 75%
+    ),
+    var(--off-white);
+}
+
+html.dark body {
+    position: relative;
+    overflow-x: hidden;
+    background: radial-gradient(
+            ellipse 85% 110% at -5% 10%,
+            rgb(60 100 230 / 16%) 0%,
+            transparent 72%
+    ),
+    radial-gradient(
+            ellipse 80% 105% at 105% 82%,
+            rgb(230 185 75 / 11%) 0%,
+            transparent 72%
+    ),
+    radial-gradient(
+            ellipse 75% 80% at 80% -10%,
+            rgb(190 200 225 / 7%) 0%,
+            transparent 75%
+    ),
+    #10141d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Shared inline icon utility used alongside "proof of work" links across CV entries. */
+.ab-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: -0.15em;
+}
+
+.ab-icon--external {
+    width: 0.75em;
+    height: 0.75em;
+    margin-left: 0.3em;
+    opacity: 0.7;
+}
+
+.ab-icon--play {
+    width: 0.85em;
+    height: 0.85em;
+    margin-right: 0.35em;
+    /*color: var(--ab-hyperlink-color);*/
+}
+
+/* Beyond Work music player controls (see MusicWorkCard.tsx). */
+.ab-icon--pause {
+    width: 0.85em;
+    height: 0.85em;
+}
+
+.ab-icon--info {
+    width: 0.85em;
+    height: 0.85em;
+}
+
+.ab-icon--close {
+    width: 0.85em;
+    height: 0.85em;
+}
+
+.ab-icon--warning {
+    width: 1.2em;
+    height: 1.2em;
+    color: #f59e0b;
+}
+
+.ab-icon--loading {
+    width: 0.85em;
+    height: 0.85em;
+    animation: ab-icon-spin 900ms linear infinite;
+}
+
+/* CV header's "Download PDF" menu toggle (see CVContent.tsx). */
+.ab-icon--chevron-down {
+    width: 0.85em;
+    height: 0.85em;
+    margin-left: 0.1em;
+    transition: transform 160ms ease;
+}
+
+@keyframes ab-icon-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
